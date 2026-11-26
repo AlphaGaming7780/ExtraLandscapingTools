@@ -2,10 +2,10 @@ import { useValue } from "cs2/api";
 import { tool } from "cs2/bindings";
 import { useLocalization } from "cs2/l10n";
 import { ModuleRegistryExtend } from "cs2/modding";
-import { FOCUS_DISABLED$ } from "../../game-ui/common/focus/focus-key";
-import { PropsSlider, Slider, SliderValueTransformer } from "../../game-ui/common/input/slider/slider";
-import { PropsTextInput, TextInput, TextInputType } from "../../game-ui/common/input/text/text-input";
-import { PropsSection, Section } from "../../game-ui/game/components/tool-options/mouse-tool-options/mouse-tool-options";
+import { FOCUS_DISABLED$ } from "@game-ui/common/focus/focus-key";
+import { PropsSlider, Slider, SliderValueTransformer } from "@game-ui/common/input/slider/slider";
+import { PropsTextInput, TextInput, TextInputType } from "@game-ui/common/input/text/text-input";
+import { PropsSection, Section } from "@game-ui/game/components/tool-options/mouse-tool-options/mouse-tool-options";
 import { useEffect, useState } from "react";
 
 export const BrushesOptionsTool: ModuleRegistryExtend = (Component: any) => {
