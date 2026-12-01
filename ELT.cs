@@ -49,8 +49,11 @@ namespace ExtraLandscapingTools
 			else Logger.Error("Failed to get the ExecutableAsset.");
 
             s_setting = new ELTSettings(this);
+            // The section was named "ELTSettings". It was in FallbackSettings.coc, and in the old dedicated file
+            // <UserData>/ExtraLandscapingTools.coc for the versions that had FileLocation("ExtraLandscapingTools").
+            s_setting.MigrateSettingsFile(nameof(ExtraLandscapingTools), new[] { "ELTSettings" }, Logger, nameof(ExtraLandscapingTools));
 			s_setting.RegisterInOptionsUI();
-            AssetDatabase.global.LoadSettings("ELTSettings", s_setting, new ELTSettings(this));
+            AssetDatabase.global.LoadSettings(nameof(ExtraLandscapingTools), s_setting, new ELTSettings(this));
 
             // AreaLotSimulationSystem is registered after GroundWaterPollutionSystem in
             // SystemOrder.cs, so depending on it alone still places ClearDepletedSystem after both. (I hope)

@@ -1,3 +1,4 @@
+using Colossal.IO.AssetDatabase;
 using ExtraLandscapingTools.Systems.Infinite;
 using ExtraLandscapingTools.Systems;
 using Game.Modding;
@@ -5,6 +6,7 @@ using Game.Settings;
 
 namespace ExtraLandscapingTools
 {
+    [FileLocation("ModsSettings\\" + nameof(ExtraLandscapingTools))]
     [SettingsUIGroupOrder(kRegenModeGroup, kDailyRegenGroup, kInfiniteResourceGroup, kDepletedResourceGroup, kGroundWaterGroup, kGroundPollutionGroup)]
     [SettingsUIShowGroupName(kRegenModeGroup, kInfiniteResourceGroup, kDailyRegenGroup, kDepletedResourceGroup, kGroundWaterGroup, kGroundPollutionGroup)]
     internal class ELTSettings : ModSetting
