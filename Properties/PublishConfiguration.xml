@@ -74,23 +74,16 @@ Looking to discuss Cities: Skylines 2 Unofficial modding together with other mod
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/extralandscapingtools.1647852/" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.4.0" />
+	<ModVersion Value="1.4.1" />
 	<!--Recommended version of the base game to use the mod-->
-	<GameVersion Value="1.6.*" />
+	<GameVersion Value="1.7.*" />
 	<!--Dependency for the mod, can be set multiple times-->
 	<Dependency Id="75724" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 	<!-- <ChangeLog Value="" /> -->
 	<ChangeLog>
-### New Features
-- Added a resource regeneration mode setting: keep ore, oil, fertile land, fish and groundwater infinite, or have them regenerate gradually every in-game day.
-- Added groundwater support: refill and pollution clean-up.
-
-Thanks to [River-mochi](https://mods.paradoxplaza.com/authors/River-mochi) for brainstorming and ideas on the Infinite and Daily Regeneration modes!
-
-### Localisation
-* Korean : Hinanchovo
-* Spanish : elGendo87
+### Fixes
+- Updated for game version 1.7.0f1 (Parks & Adventures).
   </ChangeLog>
 	<!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon-->
   <ExternalLink Type="crowdin" Url="https://crowdin.com/project/extralandscapingtools" />

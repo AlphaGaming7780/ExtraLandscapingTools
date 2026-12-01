@@ -89,7 +89,15 @@ namespace ExtraLandscapingTools
 		private void OnEditEntities(NativeArray<Entity> entities)
 		{   
 			ELT.Logger.Info($"OnEditEntities called with {entities.Length} entities.");
-            foreach (Entity entity in entities) 
+
+			UIAssetCategoryPrefab terraformingCategory = PrefabsHelper.GetUIAssetCategoryPrefab("Terraforming");
+			if (terraformingCategory == null)
+			{
+				ELT.Logger.Error("The UIAssetCategoryPrefab \"Terraforming\" was not found, the terraforming tools are left in their original category.");
+				return;
+			}
+
+            foreach (Entity entity in entities)
 			{
 				if(EL.m_PrefabSystem.TryGetPrefab(entity, out TerraformingPrefab prefab)) {
 
@@ -98,8 +106,10 @@ namespace ExtraLandscapingTools
 					ELT.Logger.Info($"Entity {EL.m_PrefabSystem.GetPrefabName(entity)} ({entity}) is a TerraformingPrefab, adding TerraformingData.");
 
 					var terraformingUI = prefab.GetComponent<UIObject>();
+					int priority;
 
                     //They should already have a UIObject, but just in case, we add one if it doesn't exist.
+                    //(The game reads the icon from it, and the editor's terrain panel sorts by its priority.)
                     if (terraformingUI == null)
 					{
 						terraformingUI = prefab.AddComponent<UIObject>();
@@ -107,17 +117,26 @@ namespace ExtraLandscapingTools
 						terraformingUI.m_IsDebugObject = false;
 						terraformingUI.m_Icon = "Media/Game/Icons/LotTool.svg";
 						terraformingUI.m_Priority = 110;
-					} 
+						priority = terraformingUI.m_Priority;
+					}
 					else if(prefab.m_Target != TerraformingTarget.Height && prefab.m_Target != TerraformingTarget.Material)
 					{
-						terraformingUI.m_Priority += 50;
+						// The resource tools go after the vanilla ones. Only the entity's priority (UIObjectData,
+						// used by the toolbar) is changed: the prefab keeps its value, so a second call doesn't add 50 again.
+						priority = terraformingUI.m_Priority + 50;
                     }
+					else
+					{
+						priority = terraformingUI.m_Priority;
+					}
 
-                    terraformingUI.m_Group?.RemoveElement(entity);
-					terraformingUI.m_Group = PrefabsHelper.GetUIAssetCategoryPrefab("Terraforming");
-					terraformingUI.m_Group.AddElement(entity);
-
-                    EL.m_EntityManager.AddOrSetComponentData(entity, terraformingUI.ToComponentData());
+                    // ExtraLib moves the tool to the category the game really shows (merged categories are
+                    // resolved) and removes it from the one it is really in; additional groups are kept.
+                    // Only the entity is changed, the prefab's UIObject (m_Group, m_Priority) is left as is.
+                    if (!UIAssetPlacement.PlaceAssetInCategory(entity, terraformingCategory, priority, UIAssetPlacementMode.Replace))
+                    {
+                        ELT.Logger.Warn($"Failed to put {EL.m_PrefabSystem.GetPrefabName(entity)} ({entity}) in the Terraforming category.");
+                    }
 				} else
 				{
 					ELT.Logger.Warn($"Entity {EL.m_PrefabSystem.GetPrefabName(entity)} ({entity}) is not a TerraformingPrefab, but has TerraformingData.");
